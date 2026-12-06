@@ -39,7 +39,8 @@
         #home .hero-sub { color:var(--gold); font-family:'Cinzel',Georgia,serif; font-size:12px; letter-spacing:.38em; }
         #home .tagline { margin:18px 0 30px; color:var(--gold2); font-size:21px; font-style:italic; letter-spacing:.14em; }
         .lead { margin:0 auto; max-width:600px; color:var(--muted); line-height:1.7; }
-        .event-grid,.pack-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:18px; }
+        .event-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:18px; }
+        .pack-grid { display:grid; gap:16px; margin-top:22px; }
         #recent-events,
         #event-locations { align-items:flex-start; }
         #recent-events .panel-inner,
@@ -51,6 +52,18 @@
         .location-card h3 { margin:0; padding:13px 16px 14px; text-align:center; font-family:'Cinzel',Georgia,serif; font-size:16px; font-weight:600; }
         .location-card h3 span { color:var(--muted); font-family:Arial,Helvetica,sans-serif; font-size:13px; }
         .card { min-height:150px; border:1px solid rgba(217,184,138,.28); border-radius:8px; background:linear-gradient(145deg,rgba(23,19,15,.96),rgba(13,11,9,.96)); padding:20px; text-align:left; transition:transform .25s ease,border-color .25s ease; }
+        .package-card { min-height:210px; display:grid; grid-template-columns:230px 1fr 190px; align-items:center; gap:22px; padding:16px 20px; }
+        .package-card:nth-child(even) { grid-template-columns:1fr 190px; }
+        .package-card:nth-child(even) .package-photo { grid-column:2; grid-row:1; }
+        .package-card:nth-child(even) .package-content { grid-column:1; grid-row:1; }
+        .package-photo { width:100%; height:178px; border:1px solid rgba(217,184,138,.62); border-radius:110px 110px 8px 8px; object-fit:cover; background:#17130f; }
+        .package-content { min-width:0; }
+        .package-content h3 { margin:0; color:var(--gold); font-family:'Cinzel',Georgia,serif; font-size:26px; font-weight:600; }
+        .package-content .capacity { margin:0 0 6px; color:var(--text); font-size:20px; }
+        .package-content ul { margin:0; padding-left:20px; color:var(--text); }
+        .package-content li { margin:2px 0; }
+        .package-content .price { display:inline-block; margin:10px 0 0!important; border:1px solid rgba(217,184,138,.62); border-radius:4px; padding:4px 10px; background:rgba(217,184,138,.12); color:var(--gold)!important; font-family:'Cinzel',Georgia,serif; }
+        #products .panel-inner { max-width:920px; }
         .card:hover { transform:translateY(-3px); border-color:rgba(217,184,138,.58); }
         .card h3 { margin:0 0 8px; font-family:'Cinzel',Georgia,serif; font-size:16px; font-weight:400; }
         .card p { margin:0; color:var(--muted); line-height:1.5; }
@@ -96,6 +109,9 @@
             #home .tagline { font-size:18px; }
             .panel h2 { font-size:26px; }
             .event-grid,.pack-grid { grid-template-columns:1fr; }
+            .package-card,.package-card:nth-child(even) { grid-template-columns:1fr; gap:12px; }
+            .package-card:nth-child(even) .package-photo,.package-card:nth-child(even) .package-content { grid-column:auto; grid-row:auto; }
+            .package-photo { height:190px; }
             .location-grid { grid-template-columns:1fr; }
             .location-card h3 { font-size:14px; }
             .card { min-height:0; }
@@ -181,9 +197,18 @@
                     <p class="eyebrow">Product</p>
                     <h2>Product yang bisa dipesan</h2>
                     <div class="pack-grid">
-                        <article class="card"><h3>Luvéra Intimate</h3><p>Paket untuk 50 orang</p><ul><li>50 Pkt Makanan</li><li>Izin Keramaian</li><li>Speaker &amp; MC</li></ul><p class="price">200.000 $</p></article>
-                        <article class="card"><h3>Luvéra Signature</h3><p>Paket untuk 80 orang</p><ul><li>80 Pkt Makanan</li><li>Izin Keramaian</li><li>Speaker &amp; MC</li></ul><p class="price">250.000 $</p></article>
-                        <article class="card"><h3>Luvéra Grande</h3><p>Paket untuk 100 orang</p><ul><li>100 Pkt Makanan</li><li>Izin Keramaian</li><li>Speaker &amp; MC</li></ul><p class="price">350.000 $</p></article>
+                        <article class="card package-card">
+                            <img class="package-photo" src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&amp;fit=crop&amp;w=700&amp;q=84" alt="Luvéra Intimate">
+                            <div class="package-content"><h3>LUVÉRA INTIMATE</h3><p class="capacity">Paket untuk 50 Orang</p><ul><li>50 Pkt Makanan</li><li>Surat Ijin Keramaian</li><li>Speaker (2 Unit)</li><li>2 Bodyguard (Per Jam)</li><li>MC (Master of Ceremony)</li><li>Invitation Card Design + Print (50 Pcs)</li></ul><p class="price">HARGA FINAL: 200.000 $</p></div>
+                        </article>
+                        <article class="card package-card">
+                            <img class="package-photo" src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&amp;fit=crop&amp;w=700&amp;q=84" alt="Luvéra Signature">
+                            <div class="package-content"><h3>LUVÉRA SIGNATURE</h3><p class="capacity">Paket untuk 80 Orang</p><ul><li>80 Pkt Makanan</li><li>Surat Ijin Keramaian</li><li>Speaker (2 Unit)</li><li>4 Bodyguard (Per Jam)</li><li>MC (Master of Ceremony)</li><li>Invitation Card Design + Print (80 Pcs)</li></ul><p class="price">HARGA FINAL: 250.000 $</p></div>
+                        </article>
+                        <article class="card package-card">
+                            <img class="package-photo" src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&amp;fit=crop&amp;w=700&amp;q=84" alt="Luvéra Grande">
+                            <div class="package-content"><h3>LUVÉRA GRANDE</h3><p class="capacity">Paket untuk 100 Orang</p><ul><li>100 Pkt Makanan</li><li>Surat Ijin Keramaian</li><li>Speaker (2 Unit)</li><li>4 Bodyguard (Per Jam)</li><li>MC (Master of Ceremony)</li><li>Invitation Card Design + Print (100 Pcs)</li></ul><p class="price">HARGA FINAL: 350.000 $</p></div>
+                        </article>
                     </div>
                     <div class="actions"><button class="btn" type="button" data-open-form>Buat Pesanan</button></div>
                 </div>
