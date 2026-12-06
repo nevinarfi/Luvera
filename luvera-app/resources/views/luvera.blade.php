@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>Luvéra Event Management – Pesan Acara</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg:#060504; --panel:#0d0b09; --panel2:#17130f; --line:#a8794a; --text:#f3e6d0; --muted:#a99880; --gold:#d9b88a; --gold2:#a8794a; }
+        * { box-sizing:border-box; }
+        html { scroll-behavior:smooth; scroll-padding-top:74px; }
+        body { margin:0; min-height:100vh; background:
+            radial-gradient(55% 32% at 50% 0%,rgba(92,74,47,.22),transparent 70%),
+            radial-gradient(45% 28% at 8% 48%,rgba(83,57,31,.08),transparent 70%),
+            linear-gradient(180deg,#090706 0%,#060504 55%,#080706 100%); color:var(--text); font-family:'Cormorant Garamond',Georgia,serif; font-size:19px; line-height:1.5; }
+        button,input,select,textarea { font:inherit; }
+        .page { width:min(980px,100%); min-height:100vh; margin:0 auto; padding:74px 20px 56px; }
+        .top { position:sticky; top:0; z-index:20; height:68px; background:rgba(6,5,4,.91); backdrop-filter:blur(12px); border-bottom:1px solid rgba(217,184,138,.12); }
+        .top-inner { height:100%; max-width:980px; margin:auto; padding:0 20px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+        .top-logo { color:var(--gold); text-decoration:none; font-family:'Cinzel',Georgia,serif; font-size:18px; letter-spacing:.28em; transition:color .2s ease; }
+        .top-logo:hover { color:#f2dcb9; }
+        .nav { display:flex; align-items:center; gap:30px; }
+        .nav a { position:relative; color:var(--gold); text-decoration:none; text-transform:uppercase; font-family:'Cinzel',Georgia,serif; font-size:12px; letter-spacing:.12em; padding:8px 0; }
+        .nav a::after { content:""; position:absolute; left:0; right:100%; bottom:2px; height:1px; background:var(--gold); transition:right .25s ease; }
+        .nav a:hover::after,.nav a:focus-visible::after { right:0; }
+        .nav a:hover,.nav a:focus-visible { border-bottom:1px solid var(--gold); outline:none; }
+        .top-order { border:1px solid rgba(217,184,138,.72); border-radius:999px; color:var(--gold); text-decoration:none; text-transform:uppercase; font-family:'Cinzel',Georgia,serif; font-size:12px; letter-spacing:.08em; padding:9px 18px; transition:.2s ease; }
+        .top-order:hover { background:var(--gold); color:#1a1209; }
+        .content { display:grid; }
+        .panel { position:relative; width:100%; min-height:320px; display:flex; align-items:center; justify-content:center; text-align:left; padding:68px 0; border-top:1px solid rgba(217,184,138,.12); }
+        #home { min-height:490px; border-top:0; text-align:center; padding:56px 0 72px; background:radial-gradient(65% 70% at 50% 38%,rgba(151,112,69,.10),transparent 72%); }
+        .panel-inner { width:min(760px,100%); }
+        .panel h2 { margin:0 0 18px; color:var(--gold); font-family:'Cinzel',Georgia,serif; font-size:clamp(24px,5vw,32px); font-weight:400; letter-spacing:.05em; }
+        .eyebrow { color:var(--gold); text-transform:uppercase; letter-spacing:.18em; font-size:12px; margin:0 0 8px; }
+        .brand-logo { display:none; }
+        .hero-monogram { color:var(--gold); font-family:'Cormorant Garamond',Georgia,serif; font-size:72px; font-style:italic; line-height:.9; text-shadow:0 12px 30px rgba(217,184,138,.10); }
+        #home h1 { margin:6px 0 0; color:var(--gold); font-family:'Cinzel',Georgia,serif; font-size:clamp(36px,9vw,64px); font-weight:400; letter-spacing:.26em; }
+        #home .hero-sub { color:var(--gold); font-family:'Cinzel',Georgia,serif; font-size:12px; letter-spacing:.38em; }
+        #home .tagline { margin:18px 0 30px; color:var(--gold2); font-size:21px; font-style:italic; letter-spacing:.14em; }
+        .lead { margin:0 auto; max-width:600px; color:var(--muted); line-height:1.7; }
+        .event-grid,.pack-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:18px; }
+        #recent-events,
+        #event-locations { align-items:flex-start; }
+        #recent-events .panel-inner,
+        #event-locations .panel-inner { max-width:920px; }
+        .location-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:22px; }
+        .location-card { min-width:0; border:1px solid rgba(217,184,138,.34); border-radius:8px; background:var(--panel2); overflow:hidden; text-align:left; box-shadow:0 16px 36px rgba(0,0,0,.16); transition:transform .25s ease,border-color .25s ease; }
+        .location-card:hover { transform:translateY(-4px); border-color:rgba(217,184,138,.72); }
+        .location-card img { width:100%; aspect-ratio:16/9; display:block; object-fit:cover; background:#171a32; }
+        .location-card h3 { margin:0; padding:13px 16px 14px; text-align:center; font-family:'Cinzel',Georgia,serif; font-size:16px; font-weight:600; }
+        .location-card h3 span { color:var(--muted); font-family:Arial,Helvetica,sans-serif; font-size:13px; }
+        .card { min-height:150px; border:1px solid rgba(217,184,138,.28); border-radius:8px; background:linear-gradient(145deg,rgba(23,19,15,.96),rgba(13,11,9,.96)); padding:20px; text-align:left; transition:transform .25s ease,border-color .25s ease; }
+        .card:hover { transform:translateY(-3px); border-color:rgba(217,184,138,.58); }
+        .card h3 { margin:0 0 8px; font-family:'Cinzel',Georgia,serif; font-size:16px; font-weight:400; }
+        .card p { margin:0; color:var(--muted); line-height:1.5; }
+        .card ul { margin:10px 0 0; padding-left:18px; color:var(--muted); font-size:14px; }
+        .price { color:var(--gold)!important; margin-top:12px!important; font-weight:700; }
+        .btn { border:1px solid var(--gold); border-radius:999px; background:linear-gradient(#e6c89c,#b8895a); color:#1a1209; min-height:44px; padding:10px 22px; cursor:pointer; font-family:'Cinzel',Georgia,serif; font-size:14px; letter-spacing:.08em; font-weight:600; }
+        .btn.secondary { background:transparent; color:var(--text); }
+        .actions { display:flex; justify-content:center; gap:10px; margin-top:16px; }
+        dialog { width:min(760px,calc(100% - 24px)); max-height:calc(100vh - 24px); border:1px solid rgba(217,184,138,.62); border-radius:12px; background:#0d0b09; color:var(--text); padding:0; box-shadow:0 28px 80px rgba(0,0,0,.58); }
+        dialog::backdrop { background:rgba(3,4,12,.82); backdrop-filter:blur(5px); }
+        .dialog-head { position:sticky; top:0; z-index:2; display:flex; justify-content:space-between; align-items:center; gap:12px; background:#0d0b09; border-bottom:1px solid rgba(217,184,138,.18); padding:18px 22px; }
+        .dialog-head h2 { margin:0; font-family:'Cinzel',Georgia,serif; font-size:21px; }
+        .close { width:38px; height:38px; border:1px solid var(--line); border-radius:50%; background:transparent; color:var(--text); cursor:pointer; }
+        .form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; padding:22px; }
+        label { display:grid; gap:6px; text-align:left; color:var(--muted); font-size:14px; }
+        label.full { grid-column:1/-1; }
+        input,select,textarea { width:100%; border:1px solid rgba(217,184,138,.32); border-radius:8px; background:#17130f; color:var(--text); padding:11px 12px; }
+        textarea { min-height:90px; resize:vertical; }
+        .result { display:none; margin:0 22px 22px; border:1px solid rgba(185,200,255,.55); border-radius:14px; padding:16px; text-align:left; }
+        .result.show { display:block; }
+        .result pre { white-space:pre-wrap; font-family:inherit; color:var(--text); }
+        .err { min-height:20px; margin:0 22px; color:#ffaaa0; }
+        .dialog-actions { display:flex; gap:10px; justify-content:flex-end; grid-column:1/-1; }
+        .footer { border-top:1px solid #2a2118; padding:28px 20px 36px; text-align:center; }
+        .footer-brand { color:var(--gold); font-family:'Cinzel',Georgia,serif; font-size:12px; letter-spacing:.28em; margin-bottom:16px; }
+        .contacts p { margin:2px 0; color:var(--muted); }
+        .contacts { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:12px 28px; }
+        .contacts a { color:var(--gold); text-decoration:none; font-family:'Cormorant Garamond',Georgia,serif; font-size:17px; }
+        .contacts a:hover,.contacts a:focus-visible { text-decoration:underline; outline:none; }
+        @media (max-width:720px) {
+            .page { padding:44px 16px 48px; }
+            .top-inner { padding:0 14px; }
+            .top-logo { display:none; }
+            .nav { gap:14px; }
+            .nav a { font-size:10px; }
+            .top-order { padding:8px 12px; font-size:10px; }
+            .content { gap:0; }
+            .panel { min-height:220px; border-radius:0; padding:48px 0; }
+            #home { min-height:420px; padding:44px 0 54px; }
+            .hero-monogram { font-size:58px; }
+            #home h1 { font-size:clamp(34px,12vw,52px); letter-spacing:.16em; }
+            #home .hero-sub { letter-spacing:.24em; }
+            #home .tagline { font-size:18px; }
+            .panel h2 { font-size:26px; }
+            .event-grid,.pack-grid { grid-template-columns:1fr; }
+            .location-grid { grid-template-columns:1fr; }
+            .location-card h3 { font-size:14px; }
+            .card { min-height:0; }
+            .form { grid-template-columns:1fr; }
+            label.full { grid-column:auto; }
+            .dialog-actions { justify-content:stretch; }
+            .dialog-actions .btn { flex:1; }
+        }
+        @media (max-width:520px) {
+            .contacts { gap:6px; flex-direction:column; }
+            .contacts a { width:100%; font-size:16px; }
+        }
+        @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+    </style>
+</head>
+<body>
+    <header class="top">
+        <div class="top-inner">
+            <a class="top-logo" href="#home">LUVÉRA</a>
+            <nav class="nav" aria-label="Navigasi utama">
+                <a href="#home">Home</a>
+                <a href="#recent-events">Recent Events</a>
+                <a href="#products">Product</a>
+            </nav>
+            <a class="top-order" href="#products">Pesan</a>
+        </div>
+    </header>
+
+    <main class="page">
+
+        <div class="content">
+            <section class="panel" id="home">
+                <div class="panel-inner">
+                    <div class="hero-monogram">L</div>
+                    <h1>LUVÉRA</h1>
+                    <div class="hero-sub">EVENT MANAGEMENT</div>
+                    <p class="tagline">Creating Extraordinary Moments</p>
+                    <p class="lead">Event management untuk karakter kamu di Los Santos, Sandy Shores, dan Paleto Bay. Dari pembukaan MC sampai pesta DJ, kami atur seluruh alur acaranya.</p>
+                    <div class="actions"><button class="btn" type="button" data-open-form>Pesan acara</button></div>
+                </div>
+            </section>
+
+            <section class="panel" id="recent-events">
+                <div class="panel-inner">
+                    <p class="eyebrow">Recent Events</p>
+                    <h2>Event Yang Sudah Pernah Ditangani</h2>
+                    <div class="event-grid">
+                        <article class="card"><h3>Birthday Party</h3><p>Foto dan cerita acara menyusul.</p></article>
+                        <article class="card"><h3>Syukuran</h3><p>Foto dan cerita acara menyusul.</p></article>
+                        <article class="card"><h3>Reuni</h3><p>Foto dan cerita acara menyusul.</p></article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel" id="event-locations">
+                <div class="panel-inner">
+                    <p class="eyebrow">Available Event Location</p>
+                    <h2>Pilihan Lokasi Terbaik untuk Momen Istimewa Anda</h2>
+
+                    <div class="location-grid">
+                        <article class="location-card">
+                            <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="Kids Space">
+                            <h3>KIDS SPACE <span>(8037)</span></h3>
+                        </article>
+                        <article class="location-card">
+                            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="Private House">
+                            <h3>PRIVATE HOUSE <span>(7033)</span></h3>
+                        </article>
+                        <article class="location-card">
+                            <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="Paletto Garden">
+                            <h3>PALETTO GARDEN <span>(1050)</span></h3>
+                        </article>
+                        <article class="location-card">
+                            <img src="https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="Golf">
+                            <h3>GOLF <span>(7160)</span></h3>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel" id="products">
+                <div class="panel-inner">
+                    <p class="eyebrow">Product</p>
+                    <h2>Product yang bisa dipesan</h2>
+                    <div class="pack-grid">
+                        <article class="card"><h3>Luvéra Intimate</h3><p>Paket untuk 50 orang</p><ul><li>50 Pkt Makanan</li><li>Izin Keramaian</li><li>Speaker &amp; MC</li></ul><p class="price">200.000 $</p></article>
+                        <article class="card"><h3>Luvéra Signature</h3><p>Paket untuk 80 orang</p><ul><li>80 Pkt Makanan</li><li>Izin Keramaian</li><li>Speaker &amp; MC</li></ul><p class="price">250.000 $</p></article>
+                        <article class="card"><h3>Luvéra Grande</h3><p>Paket untuk 100 orang</p><ul><li>100 Pkt Makanan</li><li>Izin Keramaian</li><li>Speaker &amp; MC</li></ul><p class="price">350.000 $</p></article>
+                    </div>
+                    <div class="actions"><button class="btn" type="button" data-open-form>Buat Pesanan</button></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <dialog id="booking">
+        <div class="dialog-head"><h2>Pesan Acara</h2><button class="close" type="button" data-close-form aria-label="Tutup">×</button></div>
+        <form class="form" id="order-form">
+            <label>Nama karakter (IC)<input id="nama" type="text" autocomplete="off"></label>
+            <label>Nomor HP in-game<input id="hp" type="tel" autocomplete="off"></label>
+            <label>Discord (opsional)<input id="dc" type="text" autocomplete="off"></label>
+            <label>Jenis acara<select id="jenis"><option>Ulang tahun</option><option>Syukuran</option><option>Reuni</option><option>Acara perusahaan</option><option>Lainnya</option></select></label>
+            <label>Tanggal acara<input id="tgl" type="date"></label>
+            <label>Jam mulai<input id="jam" type="time"></label>
+            <label>Jumlah tamu<input id="tamu" type="number" min="1"></label>
+            <label>Lokasi Acara<select id="kota"><option>Los Santos</option><option>Sandy Shores</option><option>Paleto Bay</option></select></label>
+            <label class="full">Paket<select id="paket"><option>Luvéra Intimate (200.000 $)</option><option>Luvéra Signature (250.000 $)</option><option>Luvéra Grande (350.000 $)</option></select></label>
+            <label class="full">Detail lokasi<input id="lokasi" type="text" placeholder="Nama tempat atau alamat in-game"></label>
+            <label>Anggaran (dolar in-game)<input id="bud" type="number" min="0"></label>
+            <label>Catatan tambahan<textarea id="cat"></textarea></label>
+            <p class="err full" id="err" role="alert"></p>
+            <div class="dialog-actions"><button class="btn secondary" type="button" data-close-form>Batal</button><button class="btn" type="submit">Buat pesanan</button></div>
+        </form>
+        <div class="result" id="res"><pre id="msg"></pre><div class="actions"><button class="btn" id="cp" type="button">Salin pesanan</button></div></div>
+    </dialog>
+
+    <footer class="footer">
+        <div class="footer-brand">CREATING EXTRAORDINARY MOMENTS</div>
+        <div class="contacts" aria-label="Contact person Luvéra">
+            <p >Contact Person: 081118515512</p>
+            <p >InstaShot: @luvera.event</p>
+            
+        </div>
+    </footer>
+
+    <script>
+        const booking=document.getElementById('booking');
+        document.querySelectorAll('[data-open-form]').forEach(button=>button.addEventListener('click',()=>booking.showModal()));
+        document.querySelectorAll('[data-close-form]').forEach(button=>button.addEventListener('click',()=>booking.close()));
+
+        const value=id=>document.getElementById(id).value.trim();
+        const formatDate=value=>{try{return new Date(value+'T00:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}catch(error){return value}};
+
+        document.getElementById('order-form').addEventListener('submit',event=>{
+            event.preventDefault();
+            const nama=value('nama'),hp=value('hp'),tgl=value('tgl'),tamu=value('tamu');
+            const missing=[];
+            if(!nama)missing.push('nama karakter');
+            if(!hp)missing.push('nomor HP in-game');
+            if(!tgl)missing.push('tanggal acara');
+            if(!tamu)missing.push('jumlah tamu');
+            if(missing.length){document.getElementById('err').textContent='Lengkapi dulu: '+missing.join(', ')+'.';return}
+            document.getElementById('err').textContent='';
+            const jam=value('jam'),lokasi=value('lokasi'),bud=value('bud');
+            const message=['[PESANAN EVENT – LUVÉRA]','',
+                'Nama karakter: '+nama,'No. HP: '+hp,'Discord: '+(value('dc')||'-'),
+                'Jenis acara: '+value('jenis'),'Tanggal (IC): '+formatDate(tgl)+(jam?', pukul '+jam:''),
+                'Jumlah tamu: '+tamu,'Lokasi: '+value('kota')+(lokasi?' – '+lokasi:''),
+                'Anggaran: '+(bud?'$'+bud:'Belum ditentukan'),'Paket: '+value('paket'),
+                'Catatan: '+(value('cat')||'-'),'','Mohon info ketersediaan dan harganya. Terima kasih.'
+            ].join('\n');
+            document.getElementById('msg').textContent=message;
+            document.getElementById('res').classList.add('show');
+
+            const submitButton=event.submitter;
+            if(submitButton){submitButton.disabled=true;submitButton.textContent='Mengirim...'}
+
+            fetch('{{ route('pesanan.store') }}',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-TOKEN':document.querySelector('meta[name="csrf-token"]').content},body:JSON.stringify({nama,hp,dc:value('dc'),jenis:value('jenis'),tanggal:tgl,jam,tamu:Number(tamu),kota:value('kota'),lokasi,anggaran:bud?Number(bud):null,paket:value('paket'),catatan:value('cat')})})
+                .then(async response=>{const result=await response.json().catch(()=>({message:'Gagal menghubungi server.'}));if(!response.ok)throw new Error(result.message||'Pesanan gagal dikirim.') ;return result})
+                .then(result=>{document.getElementById('err').textContent=result.message})
+                .catch(error=>{document.getElementById('err').textContent=error.message})
+                .finally(()=>{if(submitButton){submitButton.disabled=false;submitButton.textContent='Buat pesanan'}});
+
+            document.getElementById('res').scrollIntoView({behavior:'smooth',block:'nearest'});
+        });
+
+        document.getElementById('cp').addEventListener('click',async()=>{
+            try{await navigator.clipboard.writeText(document.getElementById('msg').textContent);document.getElementById('cp').textContent='Pesanan disalin'}catch(error){document.getElementById('cp').textContent='Salin manual'}
+        });
+    </script>
+</body>
+</html>
