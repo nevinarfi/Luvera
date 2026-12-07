@@ -32,4 +32,4 @@ Route::get('/kwitansi/{nomor}', function (Request $request, string $nomor) {
         'dibayar' => $dibayar,
         'sisa' => max($total - $dibayar, 0),
     ]);
-})->middleware('signed')->name('kwitansi.show');
+})->name('kwitansi.show');

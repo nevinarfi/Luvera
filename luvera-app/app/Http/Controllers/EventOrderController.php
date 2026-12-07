@@ -54,13 +54,15 @@ class EventOrderController extends Controller
         ];
 
         $nomor = 'LV-' . now()->format('Ymd-His');
-        $receiptUrl = URL::temporarySignedRoute('kwitansi.show', now()->addDays(30), [
+        $receiptUrl = route('kwitansi.show', [
             'nomor' => $nomor,
             'nama' => $validated['nama'],
             'paket' => $validated['paket'],
             'pembayaran' => $validated['pembayaran'],
             'tanggal' => $validated['tanggal'],
         ]);
+
+        $fields[] = ['name' => 'Kwitansi', 'value' => '[Cetak Kwitansi](' . $receiptUrl . ')', 'inline' => false];
 
         $response = Http::withOptions(['verify' => false])->timeout(10)->post($webhookUrl, [
             'username' => 'Luvéra Event Management',
