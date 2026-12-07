@@ -308,7 +308,7 @@
                 <div class="receipt-total"><span>Sisa pembayaran</span><strong id="receipt-remaining">-</strong></div>
             </div>
             <div class="receipt-signatures">
-                <div>Penerima kwitansi</div>
+                <div>Penerima kwitansi<strong id="receipt-recipient">-</strong></div>
                 <div>Hormat kami, Luvéra</div>
             </div>
             <footer class="receipt-footer">081118515512 &nbsp; | &nbsp; @luvera.event &nbsp; | &nbsp; www.luveraevent.com</footer>
@@ -380,6 +380,7 @@
             const now=new Date();
             document.getElementById('receipt-number').textContent='LV-'+now.toISOString().slice(0,10).replaceAll('-','')+'-'+String(now.getHours()).padStart(2,'0')+String(now.getMinutes()).padStart(2,'0');
             document.getElementById('receipt-client').textContent=nama;
+            document.getElementById('receipt-recipient').textContent=nama;
             document.getElementById('receipt-package').textContent=packageName;
             document.getElementById('receipt-date').textContent=now.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
             document.getElementById('receipt-paid-label').textContent=paymentMethod==='Full Payment'?'Pembayaran lunas':'DP dibayar';
