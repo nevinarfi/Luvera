@@ -80,6 +80,11 @@
         .form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; padding:22px; }
         label { display:grid; gap:6px; text-align:left; color:var(--muted); font-size:14px; }
         label.full { grid-column:1/-1; }
+        .choice-group { grid-column:1/-1; border:1px solid rgba(217,184,138,.24); border-radius:10px; padding:14px; text-align:left; }
+        .choice-group legend { color:var(--gold); font-family:'Cinzel',Georgia,serif; font-size:15px; padding:0 8px; }
+        .choice-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+        .choice-item { display:flex; align-items:center; gap:9px; border:1px solid rgba(217,184,138,.18); border-radius:8px; padding:10px 12px; color:var(--text); }
+        .choice-item input { width:16px; height:16px; accent-color:var(--gold); margin:0; }
         input,select,textarea { width:100%; border:1px solid rgba(217,184,138,.32); border-radius:8px; background:#17130f; color:var(--text); padding:11px 12px; }
         textarea { min-height:90px; resize:vertical; }
         .result { display:none; margin:0 22px 22px; border:1px solid rgba(185,200,255,.55); border-radius:14px; padding:16px; text-align:left; }
@@ -116,6 +121,7 @@
             .location-card h3 { font-size:14px; }
             .card { min-height:0; }
             .form { grid-template-columns:1fr; }
+            .choice-list { grid-template-columns:1fr; }
             label.full { grid-column:auto; }
             .dialog-actions { justify-content:stretch; }
             .dialog-actions .btn { flex:1; }
@@ -230,7 +236,26 @@
             <label class="full">Paket<select id="paket"><option>Luvéra Intimate (200.000 $)</option><option>Luvéra Signature (250.000 $)</option><option>Luvéra Grande (350.000 $)</option></select></label>
             <label class="full">Detail lokasi<input id="lokasi" type="text" placeholder="Nama tempat atau alamat in-game"></label>
             <label>Anggaran (dolar in-game)<input id="bud" type="number" min="0"></label>
-            <label>Catatan tambahan<textarea id="cat"></textarea></label>
+
+            <fieldset class="choice-group">
+                <legend>Addon / Tambahan</legend>
+                <div class="choice-list">
+                    <label class="choice-item"><input type="checkbox" name="addon" value="DJ">DJ</label>
+                    <label class="choice-item"><input type="checkbox" name="addon" value="Penyanyi">Penyanyi</label>
+                    <label class="choice-item"><input type="checkbox" name="addon" value="MC Tambahan">MC Tambahan</label>
+                    <label class="choice-item"><input type="checkbox" name="addon" value="Live Performance">Live Performance</label>
+                </div>
+            </fieldset>
+
+            <fieldset class="choice-group">
+                <legend>Pembayaran</legend>
+                <div class="choice-list">
+                    <label class="choice-item"><input type="radio" name="pembayaran" value="DP" checked>DP</label>
+                    <label class="choice-item"><input type="radio" name="pembayaran" value="Full Payment">Full Payment</label>
+                </div>
+            </fieldset>
+
+            <label class="full">Catatan tambahan<textarea id="cat"></textarea></label>
             <p class="err full" id="err" role="alert"></p>
             <div class="dialog-actions"><button class="btn secondary" type="button" data-close-form>Batal</button><button class="btn" type="submit">Buat pesanan</button></div>
         </form>
@@ -265,11 +290,15 @@
             if(missing.length){document.getElementById('err').textContent='Lengkapi dulu: '+missing.join(', ')+'.';return}
             document.getElementById('err').textContent='';
             const jam=value('jam'),lokasi=value('lokasi'),bud=value('bud');
+            const addons=[...document.querySelectorAll('input[name="addon"]:checked')].map(input=>input.value);
+            const pembayaran=document.querySelector('input[name="pembayaran"]:checked')?.value||'-';
             const message=['[PESANAN EVENT – LUVÉRA]','',
                 'Nama karakter: '+nama,'No. HP: '+hp,'Discord: '+(value('dc')||'-'),
                 'Jenis acara: '+value('jenis'),'Tanggal (IC): '+formatDate(tgl)+(jam?', pukul '+jam:''),
                 'Jumlah tamu: '+tamu,'Lokasi: '+value('kota')+(lokasi?' – '+lokasi:''),
                 'Anggaran: '+(bud?'$'+bud:'Belum ditentukan'),'Paket: '+value('paket'),
+                'Addon: '+(addons.length?addons.join(', '):'Tidak ada addon'),
+                'Pembayaran: '+pembayaran,
                 'Catatan: '+(value('cat')||'-'),'','Mohon info ketersediaan dan harganya. Terima kasih.'
             ].join('\n');
             document.getElementById('msg').textContent=message;
@@ -278,7 +307,7 @@
             const submitButton=event.submitter;
             if(submitButton){submitButton.disabled=true;submitButton.textContent='Mengirim...'}
 
-            fetch('{{ route('pesanan.store') }}',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-TOKEN':document.querySelector('meta[name="csrf-token"]').content},body:JSON.stringify({nama,hp,dc:value('dc'),jenis:value('jenis'),tanggal:tgl,jam,tamu:Number(tamu),kota:value('kota'),lokasi,anggaran:bud?Number(bud):null,paket:value('paket'),catatan:value('cat')})})
+            fetch('{{ route('pesanan.store') }}',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-TOKEN':document.querySelector('meta[name="csrf-token"]').content},body:JSON.stringify({nama,hp,dc:value('dc'),jenis:value('jenis'),tanggal:tgl,jam,tamu:Number(tamu),kota:value('kota'),lokasi,anggaran:bud?Number(bud):null,paket:value('paket'),addon:addons,pembayaran,catatan:value('cat')})})
                 .then(async response=>{const result=await response.json().catch(()=>({message:'Gagal menghubungi server.'}));if(!response.ok)throw new Error(result.message||'Pesanan gagal dikirim.') ;return result})
                 .then(result=>{document.getElementById('err').textContent=result.message})
                 .catch(error=>{document.getElementById('err').textContent=error.message})

@@ -22,6 +22,9 @@ class EventOrderController extends Controller
             'lokasi' => ['nullable', 'string', 'max:200'],
             'anggaran' => ['nullable', 'integer', 'min:0'],
             'paket' => ['required', 'string', 'max:100'],
+            'addon' => ['nullable', 'array'],
+            'addon.*' => ['string', 'max:100'],
+            'pembayaran' => ['required', 'string', 'in:DP,Full Payment'],
             'catatan' => ['nullable', 'string', 'max:1000'],
         ]);
 
@@ -43,6 +46,8 @@ class EventOrderController extends Controller
             ['name' => 'Jumlah Tamu', 'value' => (string) $validated['tamu'], 'inline' => true],
             ['name' => 'Lokasi', 'value' => $validated['kota'] . ($validated['lokasi'] ? ' - ' . $validated['lokasi'] : ''), 'inline' => false],
             ['name' => 'Paket', 'value' => $validated['paket'], 'inline' => true],
+            ['name' => 'Addon', 'value' => !empty($validated['addon']) ? implode(', ', $validated['addon']) : 'Tidak ada addon', 'inline' => false],
+            ['name' => 'Pembayaran', 'value' => $validated['pembayaran'], 'inline' => true],
             ['name' => 'Anggaran', 'value' => isset($validated['anggaran']) ? '$' . number_format($validated['anggaran'], 0, ',', '.') : 'Belum ditentukan', 'inline' => true],
             ['name' => 'Catatan', 'value' => $validated['catatan'] ?: '-', 'inline' => false],
         ];
