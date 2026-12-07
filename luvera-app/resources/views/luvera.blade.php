@@ -63,7 +63,12 @@
         .package-content ul { margin:0; padding-left:20px; color:var(--text); }
         .package-content li { margin:2px 0; }
         .package-content .price { display:inline-block; margin:10px 0 0!important; border:1px solid rgba(217,184,138,.62); border-radius:4px; padding:4px 10px; background:rgba(217,184,138,.12); color:var(--gold)!important; font-family:'Cinzel',Georgia,serif; }
-        #products .panel-inner { max-width:920px; }
+        #products .panel-inner { max-width:1180px; }
+        .products-layout { display:grid; grid-template-columns:minmax(0,820px) 300px; justify-content:center; gap:18px; align-items:start; }
+        .additional-package { border:1px solid rgba(217,184,138,.34); border-radius:8px; background:linear-gradient(145deg,rgba(23,19,15,.96),rgba(13,11,9,.96)); padding:14px; }
+        .additional-package h3 { margin:0 0 12px; color:var(--gold); font-family:'Cinzel',Georgia,serif; font-size:17px; line-height:1.2; letter-spacing:.04em; text-align:center; }
+        .additional-list { display:grid; gap:8px; }
+        .additional-item { min-height:46px; display:flex; align-items:center; border:1px solid rgba(217,184,138,.24); border-radius:6px; padding:8px 12px; color:var(--text); background:rgba(217,184,138,.04); }
         .card:hover { transform:translateY(-3px); border-color:rgba(217,184,138,.58); }
         .card h3 { margin:0 0 8px; font-family:'Cinzel',Georgia,serif; font-size:16px; font-weight:400; }
         .card p { margin:0; color:var(--muted); line-height:1.5; }
@@ -121,8 +126,8 @@
             .page { padding:44px 16px 48px; }
             .top-inner { padding:0 14px; }
             .top-logo { display:none; }
-            .nav { gap:14px; }
-            .nav a { font-size:10px; }
+            .nav { gap:8px; }
+            .nav a { font-size:8px; letter-spacing:.04em; white-space:nowrap; }
             .top-order { padding:8px 12px; font-size:10px; }
             .content { gap:0; }
             .panel { min-height:220px; border-radius:0; padding:48px 0; }
@@ -133,6 +138,8 @@
             #home .tagline { font-size:18px; }
             .panel h2 { font-size:26px; }
             .event-grid,.pack-grid { grid-template-columns:1fr; }
+            .products-layout { grid-template-columns:1fr; }
+            .additional-package { max-width:none; }
             .package-card,.package-card:nth-child(even) { grid-template-columns:1fr; gap:12px; }
             .package-card:nth-child(even) .package-photo,.package-card:nth-child(even) .package-content { grid-column:auto; grid-row:auto; }
             .package-photo { height:190px; }
@@ -169,6 +176,7 @@
                 <a href="#home">Home</a>
                 <a href="#recent-events">Recent Events</a>
                 <a href="#products">Product</a>
+                <a href="#additional-package">Additional Package</a>
             </nav>
             <a class="top-order" href="#products">Pesan</a>
         </div>
@@ -230,6 +238,8 @@
                 <div class="panel-inner">
                     <p class="eyebrow">Product</p>
                     <h2>Product yang bisa dipesan</h2>
+                    <div class="products-layout">
+                    <div class="main-packages">
                     <div class="pack-grid">
                         <article class="card package-card">
                             <img class="package-photo" src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&amp;fit=crop&amp;w=700&amp;q=84" alt="Luvéra Intimate">
@@ -243,6 +253,17 @@
                             <img class="package-photo" src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&amp;fit=crop&amp;w=700&amp;q=84" alt="Luvéra Grande">
                             <div class="package-content"><h3>LUVÉRA GRANDE</h3><p class="capacity">Paket untuk 100 Orang</p><ul><li>100 Pkt Makanan</li><li>Surat Ijin Keramaian</li><li>Speaker (2 Unit)</li><li>4 Bodyguard (Per Jam)</li><li>MC (Master of Ceremony)</li><li>Invitation Card Design + Print (100 Pcs)</li></ul><p class="price">HARGA FINAL: 350.000 $</p></div>
                         </article>
+                    </div>
+                    </div>
+                    <aside class="additional-package" id="additional-package">
+                        <h3>Additional Package</h3>
+                        <div class="additional-list">
+                            <div class="additional-item">DJ</div>
+                            <div class="additional-item">Penyanyi</div>
+                            <div class="additional-item">MC Tambahan</div>
+                            <div class="additional-item">Live Performance</div>
+                        </div>
+                    </aside>
                     </div>
                     <div class="actions"><button class="btn" type="button" data-open-form>Buat Pesanan</button></div>
                 </div>
@@ -266,7 +287,7 @@
             <label>Anggaran (dolar in-game)<input id="bud" type="number" min="0"></label>
 
             <fieldset class="choice-group">
-                <legend>Addon / Tambahan</legend>
+                <legend>Additional Package</legend>
                 <div class="choice-list">
                     <label class="choice-item"><input type="checkbox" name="addon" value="DJ">DJ</label>
                     <label class="choice-item"><input type="checkbox" name="addon" value="Penyanyi">Penyanyi</label>
