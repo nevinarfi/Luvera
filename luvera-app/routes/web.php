@@ -17,7 +17,8 @@ Route::get('/kwitansi/{nomor}', function (Request $request, string $nomor) {
         'Luvéra Grande ($350.000)' => 350000,
     ];
 
-    $paket = (string) $request->query('paket', 'Luvéra Intimate (200.000 $)');
+    $paket = (string) $request->query('paket', 'Luvéra Intimate ($200.000)');
+    $paket = preg_replace('/\(([\d.]+) \$\)$/', '($\1)', $paket);
     $pembayaran = (string) $request->query('pembayaran', 'DP');
     $total = $totals[$paket] ?? 0;
     $dibayar = $pembayaran === 'Full Payment' ? $total : (int) ceil($total / 2);
