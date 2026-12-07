@@ -92,6 +92,25 @@
         .result pre { white-space:pre-wrap; font-family:inherit; color:var(--text); }
         .err { min-height:20px; margin:0 22px; color:#ffaaa0; }
         .dialog-actions { display:flex; gap:10px; justify-content:flex-end; grid-column:1/-1; }
+        .receipt-dialog { width:min(920px,calc(100% - 24px)); border:2px solid #c58d4d; border-radius:4px; background:#090806; color:#e4c998; }
+        .receipt-sheet { position:relative; min-height:610px; border:1px solid #c58d4d; margin:18px; padding:42px 48px 28px; background:linear-gradient(145deg,#0d0b09,#080706); }
+        .receipt-sheet::before { content:""; position:absolute; inset:10px; border:1px solid rgba(197,141,77,.22); pointer-events:none; }
+        .receipt-header { position:relative; display:flex; justify-content:space-between; align-items:flex-start; border-bottom:1px solid #c58d4d; padding-bottom:18px; }
+        .receipt-brand { font-family:'Cinzel',Georgia,serif; font-size:34px; letter-spacing:.24em; }
+        .receipt-brand small { display:block; margin-top:6px; font-size:10px; letter-spacing:.38em; }
+        .receipt-title { text-align:right; }
+        .receipt-title strong { display:block; font-family:'Cinzel',Georgia,serif; font-size:28px; letter-spacing:.18em; }
+        .receipt-title span { display:block; margin-top:8px; }
+        .receipt-details { display:grid; grid-template-columns:1fr 1fr; gap:24px 44px; margin:38px 0 32px; }
+        .receipt-row { display:grid; grid-template-columns:150px 14px 1fr; align-items:end; min-height:38px; }
+        .receipt-row span:last-child { border-bottom:1px dotted rgba(228,201,152,.48); min-height:24px; }
+        .receipt-totals { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+        .receipt-total { min-height:76px; border:1px solid #c58d4d; border-radius:8px; display:grid; place-items:center; text-align:center; padding:10px; }
+        .receipt-signatures { display:flex; justify-content:space-between; margin-top:58px; }
+        .receipt-signatures div { width:34%; text-align:center; border-bottom:1px solid #c58d4d; padding-bottom:8px; }
+        .receipt-footer { margin-top:30px; border-top:1px solid #c58d4d; text-align:center; padding-top:16px; color:#bda37a; }
+        .receipt-actions { padding:0 18px 18px; }
+        @media print { body>*:not(.receipt-dialog){display:none!important} .receipt-dialog{position:absolute!important;inset:0!important;width:100%!important;height:auto!important;max-height:none!important;border:0!important;background:white!important}.receipt-actions,.close{display:none!important}.receipt-sheet{margin:0;min-height:100vh;border:0}.receipt-dialog::backdrop{display:none} }
         .footer { border-top:1px solid #2a2118; padding:28px 20px 36px; text-align:center; }
         .footer-brand { color:var(--gold); font-family:'Cinzel',Georgia,serif; font-size:12px; letter-spacing:.28em; margin-bottom:16px; }
         .contacts p { margin:2px 0; color:var(--muted); }
@@ -127,6 +146,15 @@
             .dialog-actions .btn { flex:1; }
         }
         @media (max-width:520px) {
+            .receipt-sheet { min-height:520px; padding:28px 18px 20px; }
+            .receipt-header { align-items:center; }
+            .receipt-brand { font-size:22px; }
+            .receipt-title strong { font-size:19px; }
+            .receipt-details { grid-template-columns:1fr; gap:8px; margin:28px 0 20px; }
+            .receipt-row { grid-template-columns:126px 12px 1fr; }
+            .receipt-totals { grid-template-columns:1fr; }
+            .receipt-total { min-height:58px; }
+            .receipt-signatures { margin-top:40px; }
             .contacts { gap:6px; flex-direction:column; }
             .contacts a { width:100%; font-size:16px; }
         }
@@ -262,6 +290,32 @@
         <div class="result" id="res"><pre id="msg"></pre><div class="actions"><button class="btn" id="cp" type="button">Salin pesanan</button></div></div>
     </dialog>
 
+    <dialog id="receipt" class="receipt-dialog">
+        <div class="receipt-sheet">
+            <header class="receipt-header">
+                <div class="receipt-brand">LUVÉRA<small>EVENT MANAGEMENT</small></div>
+                <div class="receipt-title"><strong>KWITANSI</strong><span>No. <b id="receipt-number">-</b></span></div>
+            </header>
+            <div class="receipt-details">
+                <div class="receipt-row"><span>Telah terima dari</span><span>:</span><span id="receipt-client">-</span></div>
+                <div class="receipt-row"><span>Untuk pembayaran</span><span>:</span><span id="receipt-package">-</span></div>
+                <div class="receipt-row"><span>Terbilang</span><span>:</span><span id="receipt-words">-</span></div>
+                <div class="receipt-row"><span>Tanggal</span><span>:</span><span id="receipt-date">-</span></div>
+            </div>
+            <div class="receipt-totals">
+                <div class="receipt-total"><span id="receipt-paid-label">DP dibayar</span><strong id="receipt-paid">-</strong></div>
+                <div class="receipt-total"><span>Total tagihan</span><strong id="receipt-total">-</strong></div>
+                <div class="receipt-total"><span>Sisa pembayaran</span><strong id="receipt-remaining">-</strong></div>
+            </div>
+            <div class="receipt-signatures">
+                <div>Penerima kwitansi</div>
+                <div>Hormat kami, Luvéra</div>
+            </div>
+            <footer class="receipt-footer">081118515512 &nbsp; | &nbsp; @luvera.event &nbsp; | &nbsp; www.luveraevent.com</footer>
+        </div>
+        <div class="receipt-actions actions"><button class="btn secondary" type="button" id="receipt-close">Tutup</button><button class="btn" type="button" id="receipt-print">Cetak Kwitansi</button></div>
+    </dialog>
+
     <footer class="footer">
         <div class="footer-brand">CREATING EXTRAORDINARY MOMENTS</div>
         <div class="contacts" aria-label="Contact person Luvéra">
@@ -309,12 +363,35 @@
 
             fetch('{{ route('pesanan.store') }}',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-TOKEN':document.querySelector('meta[name="csrf-token"]').content},body:JSON.stringify({nama,hp,dc:value('dc'),jenis:value('jenis'),tanggal:tgl,jam,tamu:Number(tamu),kota:value('kota'),lokasi,anggaran:bud?Number(bud):null,paket:value('paket'),addon:addons,pembayaran,catatan:value('cat')})})
                 .then(async response=>{const result=await response.json().catch(()=>({message:'Gagal menghubungi server.'}));if(!response.ok)throw new Error(result.message||'Pesanan gagal dikirim.') ;return result})
-                .then(result=>{document.getElementById('err').textContent=result.message})
+                .then(result=>{document.getElementById('err').textContent=result.message;if(result.success){showReceipt(nama,value('paket'),pembayaran)}})
                 .catch(error=>{document.getElementById('err').textContent=error.message})
                 .finally(()=>{if(submitButton){submitButton.disabled=false;submitButton.textContent='Buat pesanan'}});
 
             document.getElementById('res').scrollIntoView({behavior:'smooth',block:'nearest'});
         });
+
+        const packageTotals={'Luvéra Intimate (200.000 $)':200000,'Luvéra Signature (250.000 $)':250000,'Luvéra Grande (350.000 $)':350000};
+        const formatMoney=value=>new Intl.NumberFormat('id-ID').format(value)+' $';
+
+        function showReceipt(nama,packageName,paymentMethod){
+            const total=packageTotals[packageName]||0;
+            const paid=paymentMethod==='Full Payment'?total:Math.ceil(total/2);
+            const remaining=Math.max(total-paid,0);
+            const now=new Date();
+            document.getElementById('receipt-number').textContent='LV-'+now.toISOString().slice(0,10).replaceAll('-','')+'-'+String(now.getHours()).padStart(2,'0')+String(now.getMinutes()).padStart(2,'0');
+            document.getElementById('receipt-client').textContent=nama;
+            document.getElementById('receipt-package').textContent=packageName;
+            document.getElementById('receipt-date').textContent=now.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+            document.getElementById('receipt-paid-label').textContent=paymentMethod==='Full Payment'?'Pembayaran lunas':'DP dibayar';
+            document.getElementById('receipt-paid').textContent=formatMoney(paid);
+            document.getElementById('receipt-total').textContent=formatMoney(total);
+            document.getElementById('receipt-remaining').textContent=formatMoney(remaining);
+            document.getElementById('receipt-words').textContent=paymentMethod==='Full Payment'?'Pembayaran penuh':'DP sebesar setengah total tagihan';
+            document.getElementById('receipt').showModal();
+        }
+
+        document.getElementById('receipt-close').addEventListener('click',()=>document.getElementById('receipt').close());
+        document.getElementById('receipt-print').addEventListener('click',()=>window.print());
 
         document.getElementById('cp').addEventListener('click',async()=>{
             try{await navigator.clipboard.writeText(document.getElementById('msg').textContent);document.getElementById('cp').textContent='Pesanan disalin'}catch(error){document.getElementById('cp').textContent='Salin manual'}

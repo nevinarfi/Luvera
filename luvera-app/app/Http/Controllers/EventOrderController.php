@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\URL;
 
 class EventOrderController extends Controller
 {
@@ -52,6 +53,15 @@ class EventOrderController extends Controller
             ['name' => 'Catatan', 'value' => $validated['catatan'] ?: '-', 'inline' => false],
         ];
 
+        $nomor = 'LV-' . now()->format('Ymd-His');
+        $receiptUrl = URL::temporarySignedRoute('kwitansi.show', now()->addDays(30), [
+            'nomor' => $nomor,
+            'nama' => $validated['nama'],
+            'paket' => $validated['paket'],
+            'pembayaran' => $validated['pembayaran'],
+            'tanggal' => $validated['tanggal'],
+        ]);
+
         $response = Http::withOptions(['verify' => false])->timeout(10)->post($webhookUrl, [
             'username' => 'Luvéra Event Management',
             'embeds' => [[
@@ -61,6 +71,15 @@ class EventOrderController extends Controller
                 'fields' => $fields,
                 'footer' => ['text' => 'Luvéra Event Management'],
                 'timestamp' => now()->toIso8601String(),
+            ]],
+            'components' => [[
+                'type' => 1,
+                'components' => [[
+                    'type' => 2,
+                    'style' => 5,
+                    'label' => 'Cetak Kwitansi',
+                    'url' => $receiptUrl,
+                ]],
             ]],
         ]);
 
