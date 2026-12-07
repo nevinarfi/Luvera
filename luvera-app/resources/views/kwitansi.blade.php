@@ -23,7 +23,7 @@ table{width:100%;border-collapse:collapse;font-size:21px}td{padding:4px 0;vertic
 <body>
 <div class="k" id="k">
 <div class="top">
-<div class="brand"><div class="nm">LUVÉRA</div><div class="s">EVENT MANAGEMENT</div></div>
+<div class="brand"><div class="nm">LUVÉRA</div><div class="s">Event Organizer</div></div>
 <div class="ttl"><h1>KWITANSI</h1><div class="no">No. {{ $nomor }}</div></div>
 </div>
 <div class="line"></div>
@@ -44,9 +44,9 @@ table{width:100%;border-collapse:collapse;font-size:21px}td{padding:4px 0;vertic
 <div class="sig"><div class="h">Penerima kwitansi</div><div class="gap"></div><div class="u">{{ $nama }}</div></div>
 <div class="sig"><div class="h">Hormat kami, Luvéra</div>
 <div class="gap" style="display:flex;align-items:flex-end;justify-content:center"><svg class="ink" viewBox="0 0 200 60" width="150" height="44"><path d="M8 40 C20 8 32 6 30 28 C28 48 24 52 40 30 C50 16 58 20 52 36 C48 46 60 40 70 26 C78 16 86 22 80 36 C78 44 92 38 104 24 C110 18 114 24 110 34 C108 44 124 42 138 28 C146 20 150 26 146 34 C176 36 188 30 194 22" fill="none" stroke="#e8d3ad" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 52 C70 46 130 50 186 44" fill="none" stroke="#d9b88a" stroke-width="1.4" stroke-linecap="round"/></svg></div>
-<div class="u">Luvéra Event Management</div></div>
+<div class="u">Luvéra Event Organizer</div></div>
 </div>
-<div class="c">081118515512 &nbsp;|&nbsp; @luvera.event &nbsp;|&nbsp; www.luveraevent.com</div>
+<div class="c">081211542158 &nbsp;|&nbsp; @luvera.event &nbsp;|&nbsp; www.luveraevent.com</div>
 </div>
 </div>
 <div class="actions"><button type="button" onclick="window.print()">Cetak Kwitansi</button></div>

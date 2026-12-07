@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Luvéra Event Management – Pesan Acara</title>
+    <title>Luvéra Event Organizer – Pesan Acara</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
     <style>
         :root { --bg:#060504; --panel:#0d0b09; --panel2:#17130f; --line:#a8794a; --text:#f3e6d0; --muted:#a99880; --gold:#d9b88a; --gold2:#a8794a; }
@@ -182,7 +182,7 @@
             <a class="top-logo" href="#home">LUVÉRA</a>
             <nav class="nav" aria-label="Navigasi utama">
                 <a href="#home">Home</a>
-                <a href="#recent-events">Recent Events</a>
+                <a href="#recent-events">Acara Terbaru</a>
                 <a href="#products">Product</a>
                 <a href="#additional-package">Additional Package</a>
             </nav>
@@ -197,20 +197,20 @@
                 <div class="panel-inner">
                     <div class="hero-monogram">L</div>
                     <h1>LUVÉRA</h1>
-                    <div class="hero-sub">EVENT MANAGEMENT</div>
+                    <div class="hero-sub">Event Organizer</div>
                     <p class="tagline">Creating Extraordinary Moments</p>
-                    <p class="lead">Event management untuk karakter kamu di Los Santos, Sandy Shores, dan Paleto Bay. Dari pembukaan MC sampai pesta DJ, kami atur seluruh alur acaranya.</p>
+                    <p class="lead">Event Organizer untuk kamu di dunia kita, kota, Sandy Shores, dan Paleto Bay. Dari pembukaan MC sampai pesta DJ, kami atur seluruh alur acaranya.</p>
                     <div class="actions"><button class="btn" type="button" data-open-form>Pesan acara</button></div>
                 </div>
             </section>
 
             <section class="panel" id="recent-events">
                 <div class="panel-inner">
-                    <p class="eyebrow">Recent Events</p>
+                    <p class="eyebrow">Acara Terbaru</p>
                     <h2>Event Yang Sudah Pernah Ditangani</h2>
                     <div class="event-grid">
                         <article class="card"><h3>Birthday Party</h3><p>Foto dan cerita acara menyusul.</p></article>
-                        <article class="card"><h3>Syukuran</h3><p>Foto dan cerita acara menyusul.</p></article>
+                        <article class="card"><h3>Wedding</h3><p>Foto dan cerita acara menyusul.</p></article>
                         <article class="card"><h3>Reuni</h3><p>Foto dan cerita acara menyusul.</p></article>
                     </div>
                 </div>
@@ -223,19 +223,19 @@
 
                     <div class="location-grid">
                         <article class="location-card">
-                            <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="Kids Space">
-                            <h3>KIDS SPACE <span>(8037)</span></h3>
+                            <img src="https://r2.fivemanage.com/pnx6HcdHoMaI4Sg5oLYUZ/LUVERA/8030.png" alt="Kids Space">
+                            <h3>KIDS SPACE <span>(8038)</span></h3>
                         </article>
                         <article class="location-card">
-                            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="Private House">
+                            <img src="https://r2.fivemanage.com/pnx6HcdHoMaI4Sg5oLYUZ/LUVERA/7033.png" alt="Private House">
                             <h3>PRIVATE HOUSE <span>(7033)</span></h3>
                         </article>
                         <article class="location-card">
-                            <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="Paletto Garden">
+                            <img src="https://r2.fivemanage.com/pnx6HcdHoMaI4Sg5oLYUZ/LUVERA/1050.png" alt="Paletto Garden">
                             <h3>PALETTO GARDEN <span>(1050)</span></h3>
                         </article>
                         <article class="location-card">
-                            <img src="https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?auto=format&amp;fit=crop&amp;w=900&amp;q=82" alt="Golf">
+                            <img src="https://r2.fivemanage.com/pnx6HcdHoMaI4Sg5oLYUZ/LUVERA/7061.png" alt="Golf">
                             <h3>GOLF <span>(7160)</span></h3>
                         </article>
                     </div>
@@ -359,7 +359,7 @@
     <dialog id="receipt" class="receipt-dialog">
         <div class="receipt-sheet">
             <header class="receipt-header">
-                <div class="receipt-brand">LUVÉRA<small>EVENT MANAGEMENT</small></div>
+                <div class="receipt-brand">LUVÉRA<small>Event Organizer</small></div>
                 <div class="receipt-title"><strong>KWITANSI</strong><span>No. <b id="receipt-number">-</b></span></div>
             </header>
             <div class="receipt-details">
@@ -377,7 +377,7 @@
                 <div>Penerima kwitansi<strong id="receipt-recipient">-</strong></div>
                 <div>Hormat kami, Luvéra</div>
             </div>
-            <footer class="receipt-footer">081118515512 &nbsp; | &nbsp; @luvera.event &nbsp; | &nbsp; www.luveraevent.com</footer>
+            <footer class="receipt-footer">081211542158 &nbsp; | &nbsp; @luvera.event &nbsp; | &nbsp; www.luveraevent.com</footer>
         </div>
         <div class="receipt-actions actions"><button class="btn secondary" type="button" id="receipt-close">Tutup</button><button class="btn" type="button" id="receipt-print">Cetak Kwitansi</button></div>
     </dialog>
@@ -385,7 +385,7 @@
     <footer class="footer">
         <div class="footer-brand">CREATING EXTRAORDINARY MOMENTS</div>
         <div class="contacts" aria-label="Contact person Luvéra">
-            <p >Contact Person: 081118515512</p>
+            <p >Contact Person: 081211542158</p>
             <p >InstaShot: @luvera.event</p>
             
         </div>

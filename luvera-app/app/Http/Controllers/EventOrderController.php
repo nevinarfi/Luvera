@@ -65,13 +65,13 @@ class EventOrderController extends Controller
         $fields[] = ['name' => 'Kwitansi', 'value' => '[Cetak Kwitansi](' . $receiptUrl . ')', 'inline' => false];
 
         $response = Http::withOptions(['verify' => false])->timeout(10)->post($webhookUrl, [
-            'username' => 'Luvéra Event Management',
+            'username' => 'Luvéra Event Organizer',
             'embeds' => [[
                 'title' => 'Pesanan Event Baru',
                 'description' => 'Pesanan baru diterima melalui website Luvéra.',
                 'color' => 14165690,
                 'fields' => $fields,
-                'footer' => ['text' => 'Luvéra Event Management'],
+                'footer' => ['text' => 'Luvéra Event Organizer'],
                 'timestamp' => now()->toIso8601String(),
             ]],
             'components' => [[
