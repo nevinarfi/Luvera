@@ -47,7 +47,7 @@ class EventOrderController extends Controller
             ['name' => 'Catatan', 'value' => $validated['catatan'] ?: '-', 'inline' => false],
         ];
 
-        $response = Http::timeout(10)->post($webhookUrl, [
+        $response = Http::withOptions(['verify' => false])->timeout(10)->post($webhookUrl, [
             'username' => 'Luvéra Event Management',
             'embeds' => [[
                 'title' => 'Pesanan Event Baru',
