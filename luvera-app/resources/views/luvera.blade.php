@@ -149,7 +149,7 @@
             .package-photo { height:190px; }
             .location-grid { grid-template-columns:1fr; }
             .card { min-height:0; }
-            .form { grid-template-columns:1fr; }
+            .form { grid-template-columns:minmax(0,1fr); }
             .choice-list { grid-template-columns:1fr; }
             label.full { grid-column:auto; }
             .dialog-actions { justify-content:stretch; }
@@ -159,6 +159,8 @@
         @media (max-width:520px) {
             html { scroll-padding-top:152px; }
             .nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+            .form { padding:16px; }
+            .dialog-actions { flex-wrap:wrap; }
             .additional-list { grid-template-columns:1fr; }
             .receipt-sheet { min-height:520px; padding:28px 18px 20px; }
             .receipt-header { align-items:center; }
