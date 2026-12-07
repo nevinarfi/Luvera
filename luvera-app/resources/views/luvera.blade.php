@@ -25,7 +25,7 @@
         .nav a::after { content:""; position:absolute; left:0; right:100%; bottom:2px; height:1px; background:var(--gold); transition:right .25s ease; }
         .nav a:hover::after,.nav a:focus-visible::after { right:0; }
         .nav a:hover,.nav a:focus-visible { border-bottom:1px solid var(--gold); outline:none; }
-        .top-order { border:1px solid rgba(217,184,138,.72); border-radius:999px; color:var(--gold); text-decoration:none; text-transform:uppercase; font-family:'Cinzel',Georgia,serif; font-size:12px; letter-spacing:.08em; padding:9px 18px; transition:.2s ease; }
+        .top-order { border:1px solid rgba(217,184,138,.72); border-radius:999px; background:transparent; color:var(--gold); cursor:pointer; text-transform:uppercase; font-family:'Cinzel',Georgia,serif; font-size:12px; letter-spacing:.08em; padding:9px 18px; transition:.2s ease; }
         .top-order:hover { background:var(--gold); color:#1a1209; }
         .content { display:grid; }
         .panel { position:relative; width:100%; min-height:320px; display:flex; align-items:center; justify-content:center; text-align:left; padding:68px 0; border-top:1px solid rgba(217,184,138,.12); }
@@ -62,6 +62,7 @@
         .package-content .capacity { margin:0 0 6px; color:var(--text); font-size:20px; }
         .package-content ul { margin:0; padding-left:20px; color:var(--text); }
         .package-content li { margin:2px 0; }
+        .package-content .btn { display:block; margin-top:12px; }
         .package-content .price { display:inline-block; margin:10px 0 0!important; border:1px solid rgba(217,184,138,.62); border-radius:4px; padding:4px 10px; background:rgba(217,184,138,.12); color:var(--gold)!important; font-family:'Cinzel',Georgia,serif; }
         #products .panel-inner { max-width:1180px; }
         .products-layout { display:grid; gap:18px; max-width:820px; margin:22px auto 0; }
@@ -93,6 +94,8 @@
         .choice-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
         .choice-item { display:flex; align-items:center; gap:9px; border:1px solid rgba(217,184,138,.18); border-radius:8px; padding:10px 12px; color:var(--text); }
         .choice-item input { width:16px; height:16px; accent-color:var(--gold); margin:0; }
+        .addon-choice input { flex:none; }
+        .addon-choice-price { margin-left:auto; color:var(--gold); white-space:nowrap; }
         input,select,textarea { width:100%; border:1px solid rgba(217,184,138,.32); border-radius:8px; background:#17130f; color:var(--text); padding:11px 12px; }
         textarea { min-height:90px; resize:vertical; }
         .result { display:none; margin:0 22px 22px; border:1px solid rgba(185,200,255,.55); border-radius:14px; padding:16px; text-align:left; }
@@ -183,7 +186,7 @@
                 <a href="#products">Product</a>
                 <a href="#additional-package">Additional Package</a>
             </nav>
-            <a class="top-order" href="#products">Pesan</a>
+            <button class="top-order" type="button" data-open-form>Pesan</button>
         </div>
     </header>
 
@@ -248,21 +251,39 @@
                     <div class="pack-grid">
                         <article class="card package-card">
                             <img class="package-photo" src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&amp;fit=crop&amp;w=700&amp;q=84" alt="Luvéra Intimate">
-                            <div class="package-content"><h3>LUVÉRA INTIMATE</h3><p class="capacity">Paket untuk 50 Orang</p><ul><li>50 Pkt Makanan</li><li>Surat Ijin Keramaian</li><li>Speaker (2 Unit)</li><li>2 Bodyguard (Per Jam)</li><li>MC (Master of Ceremony)</li><li>Invitation Card Design + Print (50 Pcs)</li></ul><p class="price">HARGA FINAL: 200.000 $</p></div>
+                            <div class="package-content">
+                                <h3>LUVÉRA INTIMATE</h3><p class="capacity">Paket untuk 50 Orang</p><ul><li>50 Pkt Makanan</li><li>Surat Ijin Keramaian</li><li>Speaker (2 Unit)</li><li>2 Bodyguard (Per Jam)</li><li>MC (Master of Ceremony)</li><li>Invitation Card Design + Print (50 Pcs)</li></ul><p class="price">HARGA FINAL: 200.000 $</p>
+                                <button class="btn" type="button" data-open-form data-package="Luvéra Intimate (200.000 $)" aria-label="Pesan Luvéra Intimate">Pesan</button>
+                            </div>
                         </article>
                         <article class="card package-card">
                             <img class="package-photo" src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&amp;fit=crop&amp;w=700&amp;q=84" alt="Luvéra Signature">
-                            <div class="package-content"><h3>LUVÉRA SIGNATURE</h3><p class="capacity">Paket untuk 80 Orang</p><ul><li>80 Pkt Makanan</li><li>Surat Ijin Keramaian</li><li>Speaker (2 Unit)</li><li>4 Bodyguard (Per Jam)</li><li>MC (Master of Ceremony)</li><li>Invitation Card Design + Print (80 Pcs)</li></ul><p class="price">HARGA FINAL: 250.000 $</p></div>
+                            <div class="package-content">
+                                <h3>LUVÉRA SIGNATURE</h3><p class="capacity">Paket untuk 80 Orang</p><ul><li>80 Pkt Makanan</li><li>Surat Ijin Keramaian</li><li>Speaker (2 Unit)</li><li>4 Bodyguard (Per Jam)</li><li>MC (Master of Ceremony)</li><li>Invitation Card Design + Print (80 Pcs)</li></ul><p class="price">HARGA FINAL: 250.000 $</p>
+                                <button class="btn" type="button" data-open-form data-package="Luvéra Signature (250.000 $)" aria-label="Pesan Luvéra Signature">Pesan</button>
+                            </div>
                         </article>
                         <article class="card package-card">
                             <img class="package-photo" src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&amp;fit=crop&amp;w=700&amp;q=84" alt="Luvéra Grande">
-                            <div class="package-content"><h3>LUVÉRA GRANDE</h3><p class="capacity">Paket untuk 100 Orang</p><ul><li>100 Pkt Makanan</li><li>Surat Ijin Keramaian</li><li>Speaker (2 Unit)</li><li>4 Bodyguard (Per Jam)</li><li>MC (Master of Ceremony)</li><li>Invitation Card Design + Print (100 Pcs)</li></ul><p class="price">HARGA FINAL: 350.000 $</p></div>
+                            <div class="package-content">
+                                <h3>LUVÉRA GRANDE</h3><p class="capacity">Paket untuk 100 Orang</p><ul><li>100 Pkt Makanan</li><li>Surat Ijin Keramaian</li><li>Speaker (2 Unit)</li><li>4 Bodyguard (Per Jam)</li><li>MC (Master of Ceremony)</li><li>Invitation Card Design + Print (100 Pcs)</li></ul><p class="price">HARGA FINAL: 350.000 $</p>
+                                <button class="btn" type="button" data-open-form data-package="Luvéra Grande (350.000 $)" aria-label="Pesan Luvéra Grande">Pesan</button>
+                            </div>
                         </article>
                     </div>
                     </div>
                     </div>
                 </div>
             </section>
+
+            @php
+                $addonPrices = [
+                    'DJ' => '35.000',
+                    'Penyanyi' => '30.000',
+                    'MC Tambahan' => '20.000',
+                    'Live Performance' => '50.000',
+                ];
+            @endphp
 
             <section class="panel" id="additional-package" aria-labelledby="additional-package-title">
                 <div class="panel-inner">
@@ -271,19 +292,19 @@
                     <ul class="additional-list" role="list">
                         <li class="card additional-item">
                             <img class="additional-photo" src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&amp;fit=crop&amp;w=640&amp;q=82" alt="" loading="lazy">
-                            <div class="additional-item-body"><h3>DJ</h3><p class="price">35.000 $</p></div>
+                            <div class="additional-item-body"><h3>DJ</h3><p class="price">{{ $addonPrices['DJ'] }} $</p></div>
                         </li>
                         <li class="card additional-item">
                             <img class="additional-photo" src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&amp;fit=crop&amp;w=640&amp;q=82" alt="" loading="lazy">
-                            <div class="additional-item-body"><h3>Penyanyi</h3><p class="price">30.000 $</p></div>
+                            <div class="additional-item-body"><h3>Penyanyi</h3><p class="price">{{ $addonPrices['Penyanyi'] }} $</p></div>
                         </li>
                         <li class="card additional-item">
                             <img class="additional-photo" src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&amp;fit=crop&amp;w=640&amp;q=82" alt="" loading="lazy">
-                            <div class="additional-item-body"><h3>MC Tambahan</h3><p class="price">20.000 $</p></div>
+                            <div class="additional-item-body"><h3>MC Tambahan</h3><p class="price">{{ $addonPrices['MC Tambahan'] }} $</p></div>
                         </li>
                         <li class="card additional-item">
                             <img class="additional-photo" src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&amp;fit=crop&amp;w=640&amp;q=82" alt="" loading="lazy">
-                            <div class="additional-item-body"><h3>Live Performance</h3><p class="price">50.000 $</p></div>
+                            <div class="additional-item-body"><h3>Live Performance</h3><p class="price">{{ $addonPrices['Live Performance'] }} $</p></div>
                         </li>
                     </ul>
                     <div class="actions"><button class="btn" type="button" data-open-form>Buat Pesanan</button></div>
@@ -309,11 +330,15 @@
 
             <fieldset class="choice-group">
                 <legend>Additional Package</legend>
+                <p class="additional-price-note">Harga contoh dalam dolar in-game.</p>
                 <div class="choice-list">
-                    <label class="choice-item"><input type="checkbox" name="addon" value="DJ">DJ</label>
-                    <label class="choice-item"><input type="checkbox" name="addon" value="Penyanyi">Penyanyi</label>
-                    <label class="choice-item"><input type="checkbox" name="addon" value="MC Tambahan">MC Tambahan</label>
-                    <label class="choice-item"><input type="checkbox" name="addon" value="Live Performance">Live Performance</label>
+                    @foreach ($addonPrices as $addon => $price)
+                        <label class="choice-item addon-choice">
+                            <input type="checkbox" name="addon" value="{{ $addon }}">
+                            <span>{{ $addon }}</span>
+                            <span class="addon-choice-price">{{ $price }} $</span>
+                        </label>
+                    @endforeach
                 </div>
             </fieldset>
 
@@ -369,7 +394,13 @@
 
     <script>
         const booking=document.getElementById('booking');
-        document.querySelectorAll('[data-open-form]').forEach(button=>button.addEventListener('click',()=>booking.showModal()));
+        const packageSelect=document.getElementById('paket');
+        document.querySelectorAll('[data-open-form]').forEach(button=>{
+            button.addEventListener('click',()=>{
+                if(button.dataset.package) packageSelect.value=button.dataset.package;
+                booking.showModal();
+            });
+        });
         document.querySelectorAll('[data-close-form]').forEach(button=>button.addEventListener('click',()=>booking.close()));
 
         const value=id=>document.getElementById(id).value.trim();
