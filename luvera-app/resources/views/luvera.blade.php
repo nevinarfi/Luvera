@@ -211,7 +211,7 @@
                     <div class="event-grid">
                         <article class="card"><h3>Birthday Party</h3><p>Foto dan cerita acara menyusul.</p></article>
                         <article class="card"><h3>Wedding</h3><p>Foto dan cerita acara menyusul.</p></article>
-                        <article class="card"><h3>Reuni</h3><p>Foto dan cerita acara menyusul.</p></article>
+                        <article class="card"><h3>Family Party</h3><p>Foto dan cerita acara menyusul.</p></article>
                     </div>
                 </div>
             </section>
@@ -252,22 +252,22 @@
                         <article class="card package-card">
                             <img class="package-photo" src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&amp;fit=crop&amp;w=700&amp;q=84" alt="Luvéra Intimate">
                             <div class="package-content">
-                                <h3>LUVÉRA INTIMATE</h3><p class="capacity">Paket untuk 50 Orang</p><ul><li>50 Pkt Makanan</li><li>Surat Ijin Keramaian</li><li>Speaker (2 Unit)</li><li>2 Bodyguard (Per Jam)</li><li>MC (Master of Ceremony)</li><li>Invitation Card Design + Print (50 Pcs)</li></ul><p class="price">HARGA FINAL: 200.000 $</p>
-                                <button class="btn" type="button" data-open-form data-package="Luvéra Intimate (200.000 $)" aria-label="Pesan Luvéra Intimate">Pesan</button>
+                                <h3>LUVÉRA INTIMATE</h3><p class="capacity">Paket untuk 50 Orang</p><ul><li>50 Pkt Makanan</li><li>Surat Ijin Keramaian</li><li>Speaker (2 Unit)</li><li>2 Bodyguard (Per Jam)</li><li>MC (Master of Ceremony)</li><li>Invitation Card Design + Print (50 Pcs)</li></ul><p class="price">HARGA: $200.000</p>
+                                <button class="btn" type="button" data-open-form data-package="Luvéra Intimate ($200.000)" aria-label="Pesan Luvéra Intimate">Pesan</button>
                             </div>
                         </article>
                         <article class="card package-card">
                             <img class="package-photo" src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&amp;fit=crop&amp;w=700&amp;q=84" alt="Luvéra Signature">
                             <div class="package-content">
-                                <h3>LUVÉRA SIGNATURE</h3><p class="capacity">Paket untuk 80 Orang</p><ul><li>80 Pkt Makanan</li><li>Surat Ijin Keramaian</li><li>Speaker (2 Unit)</li><li>4 Bodyguard (Per Jam)</li><li>MC (Master of Ceremony)</li><li>Invitation Card Design + Print (80 Pcs)</li></ul><p class="price">HARGA FINAL: 250.000 $</p>
-                                <button class="btn" type="button" data-open-form data-package="Luvéra Signature (250.000 $)" aria-label="Pesan Luvéra Signature">Pesan</button>
+                                <h3>LUVÉRA SIGNATURE</h3><p class="capacity">Paket untuk 80 Orang</p><ul><li>80 Pkt Makanan</li><li>Surat Ijin Keramaian</li><li>Speaker (2 Unit)</li><li>4 Bodyguard (Per Jam)</li><li>MC (Master of Ceremony)</li><li>Invitation Card Design + Print (80 Pcs)</li></ul><p class="price">HARGA: $250.000</p>
+                                <button class="btn" type="button" data-open-form data-package="Luvéra Signature ($250.000)" aria-label="Pesan Luvéra Signature">Pesan</button>
                             </div>
                         </article>
                         <article class="card package-card">
                             <img class="package-photo" src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&amp;fit=crop&amp;w=700&amp;q=84" alt="Luvéra Grande">
                             <div class="package-content">
-                                <h3>LUVÉRA GRANDE</h3><p class="capacity">Paket untuk 100 Orang</p><ul><li>100 Pkt Makanan</li><li>Surat Ijin Keramaian</li><li>Speaker (2 Unit)</li><li>4 Bodyguard (Per Jam)</li><li>MC (Master of Ceremony)</li><li>Invitation Card Design + Print (100 Pcs)</li></ul><p class="price">HARGA FINAL: 350.000 $</p>
-                                <button class="btn" type="button" data-open-form data-package="Luvéra Grande (350.000 $)" aria-label="Pesan Luvéra Grande">Pesan</button>
+                                <h3>LUVÉRA GRANDE</h3><p class="capacity">Paket untuk 100 Orang</p><ul><li>100 Pkt Makanan</li><li>Surat Ijin Keramaian</li><li>Speaker (2 Unit)</li><li>4 Bodyguard (Per Jam)</li><li>MC (Master of Ceremony)</li><li>Invitation Card Design + Print (100 Pcs)</li></ul><p class="price">HARGA: $350.000</p>
+                                <button class="btn" type="button" data-open-form data-package="Luvéra Grande ($350.000)" aria-label="Pesan Luvéra Grande">Pesan</button>
                             </div>
                         </article>
                     </div>
@@ -318,12 +318,12 @@
             <label>Nama karakter (IC)<input id="nama" type="text" autocomplete="off"></label>
             <label>Nomor HP in-game<input id="hp" type="tel" autocomplete="off"></label>
             <label>Discord (opsional)<input id="dc" type="text" autocomplete="off"></label>
-            <label>Jenis acara<select id="jenis"><option>Ulang tahun</option><option>Syukuran</option><option>Reuni</option><option>Acara perusahaan</option><option>Lainnya</option></select></label>
+            <label>Jenis acara<select id="jenis"><option>Ulang tahun</option><option>Wedding</option><option>Family Party</option><option>Acara perusahaan</option><option>Lainnya</option></select></label>
             <label>Tanggal acara<input id="tgl" type="date"></label>
             <label>Jam mulai<input id="jam" type="time"></label>
             <label>Jumlah tamu<input id="tamu" type="number" min="1"></label>
             <label>Lokasi Acara<select id="kota"><option>Los Santos</option><option>Sandy Shores</option><option>Paleto Bay</option></select></label>
-            <label class="full">Paket<select id="paket"><option>Luvéra Intimate (200.000 $)</option><option>Luvéra Signature (250.000 $)</option><option>Luvéra Grande (350.000 $)</option></select></label>
+            <label class="full">Paket<select id="paket"><option>Luvéra Intimate (200.000 $)</option><option>Luvéra Signature ($250.000)</option><option>Luvéra Grande ($350.000)</option></select></label>
             <label class="full">Detail lokasi<input id="lokasi" type="text" placeholder="Nama tempat atau alamat in-game"></label>
             <label>Anggaran (dolar in-game)<input id="bud" type="number" min="0"></label>
 
@@ -442,7 +442,7 @@
             document.getElementById('res').scrollIntoView({behavior:'smooth',block:'nearest'});
         });
 
-        const packageTotals={'Luvéra Intimate (200.000 $)':200000,'Luvéra Signature (250.000 $)':250000,'Luvéra Grande (350.000 $)':350000};
+        const packageTotals={'Luvéra Intimate (200.000 $)':200000,'Luvéra Signature ($250.000)':250000,'Luvéra Grande ($350.000)':350000};
         const formatMoney=value=>new Intl.NumberFormat('id-ID').format(value)+' $';
 
         function showReceipt(nama,packageName,paymentMethod){

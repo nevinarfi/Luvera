@@ -12,9 +12,9 @@ Route::post('/pesanan', [EventOrderController::class, 'store'])->name('pesanan.s
 
 Route::get('/kwitansi/{nomor}', function (Request $request, string $nomor) {
     $totals = [
-        'Luvéra Intimate (200.000 $)' => 200000,
-        'Luvéra Signature (250.000 $)' => 250000,
-        'Luvéra Grande (350.000 $)' => 350000,
+        'Luvéra Intimate ($200.000)' => 200000,
+        'Luvéra Signature ($250.000)' => 250000,
+        'Luvéra Grande ($350.000)' => 350000,
     ];
 
     $paket = (string) $request->query('paket', 'Luvéra Intimate (200.000 $)');
