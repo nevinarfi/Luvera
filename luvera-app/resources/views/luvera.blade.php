@@ -64,11 +64,14 @@
         .package-content li { margin:2px 0; }
         .package-content .price { display:inline-block; margin:10px 0 0!important; border:1px solid rgba(217,184,138,.62); border-radius:4px; padding:4px 10px; background:rgba(217,184,138,.12); color:var(--gold)!important; font-family:'Cinzel',Georgia,serif; }
         #products .panel-inner { max-width:1180px; }
-        .products-layout { display:grid; grid-template-columns:minmax(0,820px) 300px; justify-content:center; gap:18px; align-items:start; }
-        .additional-package { border:1px solid rgba(217,184,138,.34); border-radius:8px; background:linear-gradient(145deg,rgba(23,19,15,.96),rgba(13,11,9,.96)); padding:14px; }
-        .additional-package h3 { margin:0 0 12px; color:var(--gold); font-family:'Cinzel',Georgia,serif; font-size:17px; line-height:1.2; letter-spacing:.04em; text-align:center; }
-        .additional-list { display:grid; gap:8px; }
-        .additional-item { min-height:46px; display:flex; align-items:center; border:1px solid rgba(217,184,138,.24); border-radius:6px; padding:8px 12px; color:var(--text); background:rgba(217,184,138,.04); }
+        .products-layout { display:grid; gap:18px; max-width:820px; margin:22px auto 0; }
+        .products-layout .pack-grid { margin-top:0; }
+        .additional-list { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:18px 0 0; padding:0; list-style:none; }
+        .additional-item { min-width:0; overflow:hidden; padding:0; }
+        .additional-photo { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; background:var(--panel2); }
+        .additional-item-body { padding:14px; }
+        .additional-item .price { margin-top:0!important; }
+        .additional-price-note { margin:0; color:var(--muted); font-size:14px; }
         .card:hover { transform:translateY(-3px); border-color:rgba(217,184,138,.58); }
         .card h3 { margin:0 0 8px; font-family:'Cinzel',Georgia,serif; font-size:16px; font-weight:400; }
         .card p { margin:0; color:var(--muted); line-height:1.5; }
@@ -122,6 +125,9 @@
         .contacts { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:12px 28px; }
         .contacts a { color:var(--gold); text-decoration:none; font-family:'Cormorant Garamond',Georgia,serif; font-size:17px; }
         .contacts a:hover,.contacts a:focus-visible { text-decoration:underline; outline:none; }
+        @media (max-width:900px) {
+            .additional-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+        }
         @media (max-width:720px) {
             .page { padding:44px 16px 48px; }
             .top-inner { padding:0 14px; }
@@ -138,8 +144,6 @@
             #home .tagline { font-size:18px; }
             .panel h2 { font-size:26px; }
             .event-grid,.pack-grid { grid-template-columns:1fr; }
-            .products-layout { grid-template-columns:1fr; }
-            .additional-package { max-width:none; }
             .package-card,.package-card:nth-child(even) { grid-template-columns:1fr; gap:12px; }
             .package-card:nth-child(even) .package-photo,.package-card:nth-child(even) .package-content { grid-column:auto; grid-row:auto; }
             .package-photo { height:190px; }
@@ -153,6 +157,7 @@
             .dialog-actions .btn { flex:1; }
         }
         @media (max-width:520px) {
+            .additional-list { grid-template-columns:1fr; }
             .receipt-sheet { min-height:520px; padding:28px 18px 20px; }
             .receipt-header { align-items:center; }
             .receipt-brand { font-size:22px; }
@@ -255,16 +260,32 @@
                         </article>
                     </div>
                     </div>
-                    <aside class="additional-package" id="additional-package">
-                        <h3>Additional Package</h3>
-                        <div class="additional-list">
-                            <div class="additional-item">DJ</div>
-                            <div class="additional-item">Penyanyi</div>
-                            <div class="additional-item">MC Tambahan</div>
-                            <div class="additional-item">Live Performance</div>
-                        </div>
-                    </aside>
                     </div>
+                </div>
+            </section>
+
+            <section class="panel" id="additional-package" aria-labelledby="additional-package-title">
+                <div class="panel-inner">
+                    <h2 id="additional-package-title">Additional Package</h2>
+                    <p class="additional-price-note">Harga contoh dalam dolar in-game.</p>
+                    <ul class="additional-list" role="list">
+                        <li class="card additional-item">
+                            <img class="additional-photo" src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&amp;fit=crop&amp;w=640&amp;q=82" alt="" loading="lazy">
+                            <div class="additional-item-body"><h3>DJ</h3><p class="price">35.000 $</p></div>
+                        </li>
+                        <li class="card additional-item">
+                            <img class="additional-photo" src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&amp;fit=crop&amp;w=640&amp;q=82" alt="" loading="lazy">
+                            <div class="additional-item-body"><h3>Penyanyi</h3><p class="price">30.000 $</p></div>
+                        </li>
+                        <li class="card additional-item">
+                            <img class="additional-photo" src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&amp;fit=crop&amp;w=640&amp;q=82" alt="" loading="lazy">
+                            <div class="additional-item-body"><h3>MC Tambahan</h3><p class="price">20.000 $</p></div>
+                        </li>
+                        <li class="card additional-item">
+                            <img class="additional-photo" src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&amp;fit=crop&amp;w=640&amp;q=82" alt="" loading="lazy">
+                            <div class="additional-item-body"><h3>Live Performance</h3><p class="price">50.000 $</p></div>
+                        </li>
+                    </ul>
                     <div class="actions"><button class="btn" type="button" data-open-form>Buat Pesanan</button></div>
                 </div>
             </section>
