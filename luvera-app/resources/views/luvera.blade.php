@@ -288,7 +288,7 @@
             <section class="panel" id="additional-package" aria-labelledby="additional-package-title">
                 <div class="panel-inner">
                     <h2 id="additional-package-title">Additional Package</h2>
-                    <p class="additional-price-note">Harga contoh dalam dolar in-game.</p>
+                    <p class="additional-price-note">Harga sesuai dengan addon yang dipilih.</p>
                     <ul class="additional-list" role="list">
                         <li class="card additional-item">
                             <img class="additional-photo" src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&amp;fit=crop&amp;w=640&amp;q=82" alt="" loading="lazy">
@@ -315,21 +315,21 @@
     <dialog id="booking">
         <div class="dialog-head"><h2>Pesan Acara</h2><button class="close" type="button" data-close-form aria-label="Tutup">×</button></div>
         <form class="form" id="order-form">
-            <label>Nama karakter (IC)<input id="nama" type="text" autocomplete="off"></label>
-            <label>Nomor HP in-game<input id="hp" type="tel" autocomplete="off"></label>
-            <label>Discord (opsional)<input id="dc" type="text" autocomplete="off"></label>
+            <label>Nama karakter (IC)<input id="nama" type="text" autocomplete="off" placeholder="Barongko Panada"></label>
+            <label>Nomor HP in-game<input id="hp" type="tel" autocomplete="off" placeholder="081254323562"></label>
+            <label>Discord (opsional)<input id="dc" type="text" autocomplete="off" placeholder="barongko"></label>
             <label>Jenis acara<select id="jenis"><option>Ulang tahun</option><option>Wedding</option><option>Family Party</option><option>Acara perusahaan</option><option>Lainnya</option></select></label>
             <label>Tanggal acara<input id="tgl" type="date"></label>
             <label>Jam mulai<input id="jam" type="time"></label>
-            <label>Jumlah tamu<input id="tamu" type="number" min="1"></label>
-            <label>Lokasi Acara<select id="kota"><option>Los Santos</option><option>Sandy Shores</option><option>Paleto Bay</option></select></label>
+            <label>Jumlah tamu<input id="tamu" type="number" min="1" placeholder="50"></label>
+            <label>Lokasi Acara<select id="kota"><option>Kota</option><option>Sandy Shores</option><option>Paleto Bay</option></select></label>
             <label class="full">Paket<select id="paket"><option>Luvéra Intimate ($200.000)</option><option>Luvéra Signature ($250.000)</option><option>Luvéra Grande ($350.000)</option></select></label>
-            <label class="full">Detail lokasi<input id="lokasi" type="text" placeholder="Nama tempat atau alamat in-game"></label>
-            <label>Anggaran (dolar in-game)<input id="bud" type="number" min="0"></label>
+            <label class="full">Detail lokasi<input id="lokasi" type="text" placeholder="Nama tempat atau koordinat"></label>
+            <label>Jumlah DP<input id="bud" type="number" min="0" placeholder="35.000"></label>
 
             <fieldset class="choice-group">
                 <legend>Additional Package</legend>
-                <p class="additional-price-note">Harga contoh dalam dolar in-game.</p>
+                <p class="additional-price-note">Harga sesuai dengan addon yang dipilih.</p>
                 <div class="choice-list">
                     @foreach ($addonPrices as $addon => $price)
                         <label class="choice-item addon-choice">
