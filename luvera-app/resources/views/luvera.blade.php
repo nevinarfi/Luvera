@@ -307,7 +307,6 @@
                             <div class="additional-item-body"><h3>Live Performance</h3><p class="price">{{ $addonPrices['Live Performance'] }} $</p></div>
                         </li>
                     </ul>
-                    <div class="actions"><button class="btn" type="button" data-open-form>Buat Pesanan</button></div>
                 </div>
             </section>
         </div>
